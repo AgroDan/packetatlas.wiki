@@ -16,8 +16,8 @@ discovery:
     require_annotation: false   # true: only workloads annotated packetatlas.io/discover: "true"
 ```
 
-- **Docker:** each compose service becomes a building in its project's neighborhood. Services whose containers all exited with code 0 are treated as finished jobs and skipped. `docker compose down` removes the building, while a crashed or killed service stays and burns.
-- **Kubernetes:** each deployment, statefulset and daemonset becomes a building in its namespace's neighborhood. Workloads scaled to zero are skipped.
+- **Docker:** each compose service becomes a building in its project's neighborhood. Services whose containers all exited with code 0 are treated as finished jobs and skipped, unless they're marked [abandoned](Abandoned-Services). `docker compose down` removes the building, while a crashed or killed service stays and burns.
+- **Kubernetes:** each deployment, statefulset and daemonset becomes a building in its namespace's neighborhood. Workloads scaled to zero are skipped, unless they're marked [abandoned](Abandoned-Services).
 - **Changes:** new workloads appear and deleted ones disappear on the next scan. If the API can't be reached, the current buildings stay.
 - **Badge:** discovered buildings carry a "discovered" badge in the side panel.
 - **Demo mode:** discovery is off in `-demo` mode.
@@ -45,6 +45,7 @@ To change any of that, put these keys in Docker labels on a compose service, or 
 | `packetatlas.io/neighborhood` | place it in a named neighborhood instead |
 | `packetatlas.io/color` | building colour: a [name or hex](Neighborhoods#colours) |
 | `packetatlas.io/important: "true"` | show it as a [landmark](Landmarks) |
+| `packetatlas.io/abandoned: "true"` | it's off on purpose: board it up instead of setting it on fire while it's down, and keep it on the map when it's stopped or scaled to zero (see [Abandoned services](Abandoned-Services)) |
 
 ```yaml
 # docker-compose.yml

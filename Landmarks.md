@@ -1,4 +1,4 @@
-Mark the services that matter most, such as the firewall, the NAS or the ingress, as important, and each becomes a landmark: a big, ornate building that takes a whole city block and towers over the rest. Landmarks still show status like any building: they light up when healthy, get scaffolding and a crane when degraded, catch fire when down, and grey out when unknown.
+Mark the services that matter most, such as the firewall, the NAS or the ingress, as important, and each becomes a landmark: a big, ornate building that takes a whole city block and towers over the rest. Landmarks still show status like any building: they light up when healthy, get scaffolding and a crane when degraded, catch fire when down, fall into ruin when [abandoned](Abandoned-Services), and grey out when unknown.
 
 | Landmark | Looks like |
 |---|---|

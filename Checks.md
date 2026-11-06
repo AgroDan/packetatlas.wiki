@@ -35,6 +35,7 @@ Every target can also take these options:
 | `outside` | guessed from the host | `true` / `false`: whether it's outside the Docker host or cluster (see [Inside and outside](Inside-and-Outside)) |
 | `building` | per check type | `auto`, `office`, `apartment`, `house`, `deco`, `modern`, `tower`, `datacenter`, `factory`, `shop`, `radio`, or a [landmark](Landmarks) |
 | `important` | `false` | `true` shows it as a [landmark](Landmarks) |
+| `abandoned` | `false` | `true`: it's off on purpose, so while it's down it's boarded up instead of on fire (see [Abandoned services](Abandoned-Services)) |
 | `color` | | building colour: a name such as `pink`, `darkblue` or `lightpurple`, or hex such as `"#c44f4f"` (see [Colours](Neighborhoods#colours)) |
 | `interval` | `defaults.interval` (15s) | how often to check |
 | `timeout` | `defaults.timeout` (3s) | how long a check may take |
@@ -53,7 +54,7 @@ Every target can also take these options:
 | `docker` | containers running/healthy; per-container rx/tx bytes/s | `auto` |
 | `kubernetes` | pod readiness vs desired replicas; per-pod rx/tx bytes/s | `auto` |
 
-A target's `type` is inferred from its block. Every check also turns amber if it's up but slower than the target's `degraded_latency`. A check that can't run at all, such as when the Docker API is unreachable, shows grey (unknown) with the error in the side panel.
+A target's `type` is inferred from its block. Every check also turns amber if it's up but slower than the target's `degraded_latency`. A check that can't run at all, such as when the Docker API is unreachable, shows grey (unknown) with the error in the side panel. A down check on an `abandoned` target shows brown (abandoned) instead of red.
 
 ### `http`
 

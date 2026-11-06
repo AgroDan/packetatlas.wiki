@@ -9,6 +9,7 @@
 - [[Inside and outside|Inside-and-Outside]]
 - [[Environments]]
 - [[Landmarks]]
+- [[Abandoned services|Abandoned-Services]]
 - [[Discovery]]
 - [[Traffic]]
 
